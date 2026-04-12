@@ -4,25 +4,26 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.TextField?>
-<?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1">
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="fi.jyu.it.ohjelmointi2.jamivanska.muistikorttisovellus.controller.UusiPakkaController">
    <children>
       <Label alignment="CENTER" contentDisplay="CENTER" text="Lisää uusi korttipakka" />
-      <HBox prefHeight="100.0" prefWidth="200.0" style="-fx-alignment: center;">
+      <HBox prefHeight="100.0" prefWidth="200.0" spacing="10.0" style="-fx-alignment: center;">
          <children>
-            <TextField fx:id="otsikko" text="Otsikko" />
-            <TextField fx:id="kuvaus" text="Kuvaus (valinnainen)" />
+            <Label text="Otsikko:" />
+            <TextField fx:id="otsikko" promptText="Otsikko" />
+            <Label text="Kuvaus (valinnainen):" />
+            <TextField fx:id="kuvaus" promptText="Kuvaus (valinnainen)" />
          </children>
       </HBox>
-      <ScrollPane fx:id="korttinakyma" hbarPolicy="ALWAYS" prefHeight="200.0" prefWidth="200.0" vbarPolicy="NEVER">
-        <content>
-          <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="200.0" prefWidth="200.0" />
-        </content>
-      </ScrollPane>
-      <Button fx:id="lisaaKorttiPakkaan" mnemonicParsing="false" text="Lisää kortti" />
+      <ScrollPane fx:id="korttinakyma" hbarPolicy="ALWAYS" prefHeight="200.0" prefWidth="200.0" vbarPolicy="NEVER" />
+      <HBox alignment="CENTER_RIGHT" prefHeight="100.0" prefWidth="200.0" spacing="20.0">
+         <children>
+            <Button fx:id="lisaaKorttiPakkaan" mnemonicParsing="false" text="Lisää kortti" />
+            <Button fx:id="peruutaPainike" mnemonicParsing="false" text="Peruuta" />
+         </children>
+      </HBox>
    </children>
 </VBox>

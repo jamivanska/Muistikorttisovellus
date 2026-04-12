@@ -3,21 +3,22 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableView?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox alignment="CENTER" minHeight="-Infinity" minWidth="-Infinity" prefHeight="450.0" prefWidth="500.0" spacing="60.0" style="-fx-background-color: #6644FF;" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="fi.jyu.it.ohjelmointi2.jamivanska.muistikorttisovellus.MainController">
+<VBox alignment="CENTER" minHeight="-Infinity" minWidth="-Infinity" prefHeight="450.0" prefWidth="500.0" spacing="60.0" style="-fx-background-color: #6644FF;" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="fi.jyu.it.ohjelmointi2.jamivanska.muistikorttisovellus.controller.MainController">
     <padding>
         <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
     </padding>
 
     <Label style="-fx-font-weight: bold;" text="Suuri ja mahtava muistikorttisovellus!" underline="true" />
-   <VBox fx:id="korttipakkaLista" prefHeight="200.0" prefWidth="100.0" />
+   <TableView fx:id="korttipakkaLista" prefHeight="200.0" prefWidth="200.0" />
    <HBox prefHeight="100.0" prefWidth="200.0" style="-fx-alignment: center; -fx-spacing: space;">
       <children>
-         <Button mnemonicParsing="false" style="-fx-alignment: middle;" text="Harjoittele korttipakalla" />
+         <Button fx:id="harjoittelePakalla" mnemonicParsing="false" style="-fx-alignment: middle;" text="Harjoittele korttipakalla" />
           <Button fx:id="uusiKorttipakka" alignment="BOTTOM_LEFT" style="-fx-background-color: #AABBCC; -fx-text-fill: #000000;" text="Lisää uusi korttipakka" />
-         <Button mnemonicParsing="false" text="Muokkaa korttipakkaa" />
+         <Button fx:id="muokkaaPakkaa" mnemonicParsing="false" text="Muokkaa korttipakkaa" />
       </children>
    </HBox>
 </VBox>
