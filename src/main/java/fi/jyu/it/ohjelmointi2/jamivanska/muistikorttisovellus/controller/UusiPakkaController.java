@@ -22,28 +22,28 @@ public class UusiPakkaController implements Initializable {
     private ScrollPane korttinakyma;
     @FXML
     private Button lisaaKorttiPakkaan;
+    @FXML
+    private Button lisaaPakkaPainike;
 
-    private Korttipakka korttipakka;
+    private Korttipakka korttipakka = new Korttipakka();
 
-    public void setKorttipakka(Korttipakka korttipakka) {
-        this.korttipakka = korttipakka;
-    }
     public void initialize(URL location, ResourceBundle resources) {
-
+        lisaaPakkaPainike.setOnAction(event -> lisaaUusiPakka());
+        lisaaKorttiPakkaan.setOnAction(event -> lisaaKorttiPakkaan());
     }
 
     public void lisaaUusiPakka() {
         System.out.println("Otsikko-olio: " + otsikko);
         System.out.println("Kuvaus-olio: " + this.kuvaus);
         System.out.println("Korttipakka-olio: " + korttipakka);
+    }
 
-        /*
-        String kasite = otsikko.getText();
-        String kuvaus = this.kuvaus.getText();
-        korttipakka.lisaaKortti(kasite, "selite");
-        otsikko.clear();
+    public void lisaaKorttiPakkaan() {
 
-         */
+    }
+
+    public void setKorttipakka(Korttipakka kp) {
+        this.korttipakka = kp;
     }
 
 }

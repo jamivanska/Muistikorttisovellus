@@ -18,11 +18,23 @@
             <TextField fx:id="kuvaus" promptText="Kuvaus (valinnainen)" />
          </children>
       </HBox>
-      <ScrollPane fx:id="korttinakyma" hbarPolicy="ALWAYS" prefHeight="200.0" prefWidth="200.0" vbarPolicy="NEVER" />
-      <HBox alignment="CENTER_RIGHT" prefHeight="100.0" prefWidth="200.0" spacing="20.0">
+      <ScrollPane fx:id="korttinakyma" hbarPolicy="ALWAYS" prefHeight="200.0" prefWidth="200.0" vbarPolicy="NEVER">
+         <content>
+            <HBox alignment="CENTER" />
+         </content></ScrollPane>
+      <HBox alignment="CENTER_RIGHT" spacing="20.0" VBox.vgrow="ALWAYS">
          <children>
-            <Button fx:id="lisaaKorttiPakkaan" mnemonicParsing="false" text="Lisää kortti" />
-            <Button fx:id="peruutaPainike" mnemonicParsing="false" text="Peruuta" />
+            <HBox alignment="TOP_CENTER" prefHeight="100.0" prefWidth="200.0" HBox.hgrow="ALWAYS">
+               <children>
+                  <Button fx:id="lisaaKorttiPakkaan" mnemonicParsing="false" text="Lisää kortti" />
+               </children>
+            </HBox>
+            <HBox alignment="TOP_CENTER" prefHeight="100.0" prefWidth="200.0" spacing="20.0" HBox.hgrow="ALWAYS">
+               <children>
+                  <Button fx:id="lisaaPakkaPainike" mnemonicParsing="false" text="Lisää pakka" />
+                  <Button fx:id="peruutaPainike" mnemonicParsing="false" text="Peruuta" />
+               </children>
+            </HBox>
          </children>
       </HBox>
    </children>
