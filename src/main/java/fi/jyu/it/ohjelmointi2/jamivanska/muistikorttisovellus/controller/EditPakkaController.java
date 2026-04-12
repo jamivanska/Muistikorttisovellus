@@ -38,31 +38,34 @@ public class EditPakkaController implements Initializable {
     @FXML
     private Button peruutaPainike;
     @FXML
+    private Button poistakorttiPainike;
+    @FXML
     private HBox korttiSailo;
 
     private Consumer<Korttipakka> onPakkaValmis;
 
     private Korttipakkakokoelma korttipakat = new Korttipakkakokoelma();
-    private Korttipakka kasiteltavaKorttipakka = new Korttipakka();
+    private Korttipakka kasiteltavaKorttipakka;
 
     public void initialize(URL location, ResourceBundle resources) {
 
 
 
-        lisaaPakkaPainike.setOnAction(event -> lisaaUusiPakka());
+        lisaaPakkaPainike.setOnAction(event -> kasittelePakkaa());
         lisaaKorttiPakkaan.setOnAction(event -> avaaUudenKortinLuonti());
-        peruutaPainike.setOnAction(event -> sulje());
-    }
+        peruutaPainike.setOnAction(event -> sulje());}
 
 
 
     private void lisaaKorttiNakymaan(Kortti k) {
         try {
             FXMLLoader loader = new FXMLLoader(App.class.getResource("kortti.fxml"));
-            VBox korttiElementti = loader.load();
+            Parent korttiElementti = loader.load();
 
             KorttiController controller = loader.getController();
             controller.naytaKortti(k);
+
+            controller.setOnPoisto(() -> poistaKortti(k, korttiElementti) );
 
             korttiSailo.getChildren().add(korttiElementti);
         } catch (IOException e) {
@@ -70,34 +73,46 @@ public class EditPakkaController implements Initializable {
         }
     }
 
-    public void lisaaUusiPakka() {
+    private void poistaKortti(Kortti k, Parent korttiKomponentti) {
+        kasiteltavaKorttipakka.getKortit().remove(k);
+        korttiSailo.getChildren().remove(korttiKomponentti);
+    }
+
+    public void kasittelePakkaa() {
         String otsikko = this.otsikko.getText();
         String kuvaus = this.kuvaus.getText();
 
-        if (otsikko == null || otsikko.isBlank()) {
-            return;
-        }
-        if (kuvaus == null || kuvaus.isBlank()) {
+        if (otsikko.isBlank()) {
             return;
         }
 
-        kasiteltavaKorttipakka.setOtsikko(otsikko);
-        kasiteltavaKorttipakka.setKuvaus(kuvaus);
 
-        if (this.onPakkaValmis != null) {
-            this.onPakkaValmis.accept(kasiteltavaKorttipakka);
+        if (kasiteltavaKorttipakka == null) {
+            // LUODAAN UUSI PAKKA:
+            Korttipakka uusiPakka = new Korttipakka(otsikko, kuvaus);
+            uusiPakka.getKortit().addAll(uusiPakka.getKortit());
+            if (onPakkaValmis != null) {
+                onPakkaValmis.accept(uusiPakka);
+            }
+        } else {
+            // MUOKATAAN OLEMASSAOLEVAA PAKKAA:
+            kasiteltavaKorttipakka.setOtsikko(otsikko);
+            kasiteltavaKorttipakka.setKuvaus(kuvaus);
+
+            if (onPakkaValmis != null) {
+                onPakkaValmis.accept(kasiteltavaKorttipakka);
+            }
         }
-
         sulje();
     }
 
     public void avaaUudenKortinLuonti() {
         try {
-            FXMLLoader loader = new FXMLLoader(App.class.getResource("lisaaKortti.fxml"));
+            FXMLLoader loader = new FXMLLoader(App.class.getResource("editKortti.fxml"));
             Parent root = loader.load();
             Scene scene = new Scene(root);
 
-            UusiKorttiController controller = loader.getController();
+            EditKorttiController controller = loader.getController();
             controller.setKorttiCallback(uusiKortti -> {
                 kasiteltavaKorttipakka.lisaaKorttiPakkaan(uusiKortti);
                 lisaaKorttiNakymaan(uusiKortti);
@@ -117,9 +132,26 @@ public class EditPakkaController implements Initializable {
 
 
     public void setKorttipakka(Korttipakka kp) {
-        this.kasiteltavaKorttipakka = kp;
+        if (kp == null) {
+            System.out.println("DEBUG: Annettu pakka on NULL!");
+            return; }
+
+        kasiteltavaKorttipakka = kp;
+        System.out.println("DEBUG: Ladataan pakkaa: " + kp.getOtsikko());
+        System.out.println("DEBUG: Kortteja pakassa: " + kp.getKortit().size());
         otsikko.setText(kp.getOtsikko());
-        kuvaus.setText(kp.getOtsikko());
+        kuvaus.setText(kp.getKuvaus());
+
+        if (korttiSailo == null) {
+            System.out.println("DEBUG: VIRHE! korttiSailo on NULL. Tarkista fx:id FXML-tiedostossa.");
+            return;
+        }
+
+        korttiSailo.getChildren().clear();
+
+        for (Kortti k : kp.getKortit()) {
+            lisaaKorttiNakymaan(k);
+        }
     }
 
     private void sulje() {
@@ -131,5 +163,7 @@ public class EditPakkaController implements Initializable {
     public void setOnPakkaValmis(Consumer<Korttipakka> callback) {
         this.onPakkaValmis = callback;
     }
+
+
 
 }

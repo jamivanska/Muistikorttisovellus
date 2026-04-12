@@ -14,7 +14,7 @@ import java.net.URL;
 import java.util.ResourceBundle;
 import java.util.function.Consumer;
 
-public class UusiKorttiController implements Initializable {
+public class EditKorttiController implements Initializable {
     Kortti muokattavakortti;
 
     Korttipakka muokattavaPakka;

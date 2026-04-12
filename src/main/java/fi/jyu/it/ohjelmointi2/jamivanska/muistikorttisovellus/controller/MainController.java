@@ -27,22 +27,19 @@ public class MainController implements Initializable {
 
     @FXML
     private Button uusiKorttipakkaPainike;
-
     @FXML
     private Button harjoittelePakallaPainike;
-
     @FXML
     private Button muokkaaPakkaaPainike;
-
+    @FXML
+    private Button poistaPakkaPainike;
     @FXML
     private TableView<Korttipakka> korttipakkaLista;
-
-    private Korttipakka korttipakka = new Korttipakka();
     private Korttipakkakokoelma korttipakat = new Korttipakkakokoelma();
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
-        korttipakkaLista.setItems(pakat);
+        korttipakkaLista.setItems(korttipakat.getPakat());
 
         TableColumn<Korttipakka, String> otsikkosarake = new TableColumn<>("Otsikko");
         otsikkosarake.setCellValueFactory(cd -> cd.getValue().otsikkoProperty());
@@ -55,23 +52,24 @@ public class MainController implements Initializable {
 
         korttipakat.lataa();
 
-        uusiKorttipakkaPainike.setOnAction(event -> avaaUudenPakanLuonti(korttipakka));
-        harjoittelePakallaPainike.setOnAction(event -> harjoittelePakalla(korttipakka));
-        muokkaaPakkaaPainike.setOnAction(event -> muokkaaPakkaa(korttipakka));
+        uusiKorttipakkaPainike.setOnAction(event -> avaaUudenPakanLuonti());
+        harjoittelePakallaPainike.setOnAction(event -> harjoittelePakalla());
+        muokkaaPakkaaPainike.setOnAction(event -> muokkaaPakkaa());
+        poistaPakkaPainike.setOnAction(event -> poistaPakka());
 
     }
 
-    public void avaaUudenPakanLuonti(Korttipakka kp) {
+    public void avaaUudenPakanLuonti() {
         try {
-            FXMLLoader loader = new FXMLLoader(App.class.getResource("lisaaPakka.fxml"));
+            FXMLLoader loader = new FXMLLoader(App.class.getResource("editPakka.fxml"));
             Parent root = loader.load();
             Scene scene = new Scene(root);
 
             EditPakkaController controller = loader.getController();
-            controller.setKorttipakka(kp);
+            controller.setKorttipakka(new Korttipakka());
 
             controller.setOnPakkaValmis(uusiPakka -> {
-                this.pakat.add(uusiPakka);
+                korttipakat.getPakat().add(uusiPakka);
             });
 
             Stage dialogi = new Stage();
@@ -88,14 +86,26 @@ public class MainController implements Initializable {
         }
     }
 
-    public void muokkaaPakkaa(Korttipakka kp) {
+    public void muokkaaPakkaa() {
+        Korttipakka valittu = korttipakkaLista.getSelectionModel().getSelectedItem();
+
+        if (valittu == null) {
+            return;
+        }
+
         try {
-            FXMLLoader loader = new FXMLLoader(App.class.getResource("lisaaPakka.fxml"));
+            FXMLLoader loader = new FXMLLoader(App.class.getResource("editPakka.fxml"));
             Parent root = loader.load();
             Scene scene = new Scene(root);
 
             EditPakkaController controller = loader.getController();
-            controller.setKorttipakka(kp);
+
+            controller.setKorttipakka(valittu);
+
+            controller.setOnPakkaValmis(pakka -> {
+                korttipakkaLista.refresh();
+                korttipakat.tallenna();
+            });
 
             Stage dialogi = new Stage();
             dialogi.setScene(scene);
@@ -111,7 +121,16 @@ public class MainController implements Initializable {
         }
     }
 
-    public void harjoittelePakalla(Korttipakka kp) {
+    public void harjoittelePakalla() {
 
+    }
+
+    private void poistaPakka() {
+        Korttipakka valittuPakka = korttipakkaLista.getSelectionModel().getSelectedItem();
+
+        if (valittuPakka == null) {
+            return;
+        }
+        korttipakat.poistaPakka(valittuPakka);
     }
 }

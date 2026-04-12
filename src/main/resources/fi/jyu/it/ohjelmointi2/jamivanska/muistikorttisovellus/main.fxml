@@ -14,11 +14,20 @@
 
     <Label style="-fx-font-weight: bold;" text="Suuri ja mahtava muistikorttisovellus!" underline="true" />
    <TableView fx:id="korttipakkaLista" prefHeight="200.0" prefWidth="200.0" />
-   <HBox prefHeight="100.0" prefWidth="200.0" style="-fx-alignment: center; -fx-spacing: space;">
+   <VBox prefHeight="200.0" prefWidth="100.0">
       <children>
-         <Button fx:id="harjoittelePakallaPainike" mnemonicParsing="false" style="-fx-alignment: middle;" text="Harjoittele korttipakalla" />
-          <Button fx:id="uusiKorttipakkaPainike" alignment="BOTTOM_LEFT" style="-fx-background-color: #AABBCC; -fx-text-fill: #000000;" text="Lisää uusi korttipakka" />
-         <Button fx:id="muokkaaPakkaaPainike" mnemonicParsing="false" text="Muokkaa korttipakkaa" />
+         <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="30.0" VBox.vgrow="ALWAYS">
+            <children>
+               <Button fx:id="harjoittelePakallaPainike" mnemonicParsing="false" style="-fx-alignment: middle;" text="Harjoittele korttipakalla" />
+                <Button fx:id="uusiKorttipakkaPainike" alignment="BOTTOM_LEFT" style="-fx-background-color: #AABBCC; -fx-text-fill: #000000;" text="Lisää uusi korttipakka" />
+            </children>
+         </HBox>
+         <HBox alignment="TOP_CENTER" prefHeight="87.0" prefWidth="460.0" spacing="30.0" VBox.vgrow="ALWAYS">
+            <children>
+               <Button fx:id="muokkaaPakkaaPainike" mnemonicParsing="false" text="Muokkaa korttipakkaa" />
+               <Button fx:id="poistaPakkaPainike" mnemonicParsing="false" text="Poista korttipakka" />
+            </children>
+         </HBox>
       </children>
-   </HBox>
+   </VBox>
 </VBox>

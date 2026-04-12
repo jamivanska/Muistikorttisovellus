@@ -2,16 +2,18 @@ package fi.jyu.it.ohjelmointi2.jamivanska.muistikorttisovellus.model;
 
 import javafx.beans.Observable;
 import javafx.beans.property.ListProperty;
+import javafx.beans.property.SimpleListProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.StringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ListChangeListener;
 import javafx.collections.ObservableList;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class Korttipakka {
-    private ObservableList<Kortti> korttiLista
+    private ObservableList<Kortti> kortit
             = FXCollections.observableArrayList(kortti -> new Observable[] {
                     kortti.kasiteProperty(),
                     kortti.seliteProperty()
@@ -19,6 +21,7 @@ public class Korttipakka {
             );
 
     public Korttipakka() {}
+
 
     public Korttipakka(String otsikko, String kuvaus) {
         setOtsikko(otsikko);
@@ -28,7 +31,7 @@ public class Korttipakka {
 
     private StringProperty otsikko = new SimpleStringProperty();
     private StringProperty kuvaus = new SimpleStringProperty();
-    private ListProperty<Kortti> kortit;
+    private ListProperty<Kortti> kortteja = new SimpleListProperty<>();
 
 
     public String getOtsikko() { return otsikko.get(); }
@@ -39,13 +42,15 @@ public class Korttipakka {
     public void setKuvaus(String kuvaus) { this.kuvaus.set(kuvaus); }
     public StringProperty kuvausProperty() {return this.kuvaus; }
 
-    public ObservableList<Kortti> getKortit() { return kortit; }
-    public ListProperty<Kortti> kortitProperty() {return this.kortit; }
+    public List<Kortti> getKortit() { return this.kortit; }
+    public void setKortit(List<Kortti> lista) {
+        kortit.clear();
+        if (lista != null) { kortit.addAll(lista); }
+    }
+    public ListProperty<Kortti> kortitProperty() {return this.kortteja; }
 
 public void lisaaKorttiPakkaan(Kortti k) {
-        korttiLista.add(k);
+        kortit.add(k);
 }
-
-
 
 }

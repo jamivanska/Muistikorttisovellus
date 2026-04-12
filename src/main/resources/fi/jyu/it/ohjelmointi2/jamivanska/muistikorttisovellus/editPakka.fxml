@@ -9,7 +9,7 @@
 
 <VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="fi.jyu.it.ohjelmointi2.jamivanska.muistikorttisovellus.controller.EditPakkaController">
    <children>
-      <Label alignment="CENTER" contentDisplay="CENTER" text="Lisää uusi korttipakka" />
+      <Label alignment="CENTER" contentDisplay="CENTER" text="Muokkaa korttipakkaa" />
       <HBox prefHeight="100.0" prefWidth="200.0" spacing="10.0" style="-fx-alignment: center;">
          <children>
             <Label text="Otsikko:" />
@@ -31,7 +31,8 @@
             </HBox>
             <HBox alignment="TOP_CENTER" prefHeight="100.0" prefWidth="200.0" spacing="20.0" HBox.hgrow="ALWAYS">
                <children>
-                  <Button fx:id="lisaaPakkaPainike" mnemonicParsing="false" text="Lisää pakka" />
+                  <Button fx:id="lisaaPakkaPainike" mnemonicParsing="false" text="Tallenna pakka" />
+                  <Button fx:id="poistaKorttiPainike" mnemonicParsing="false" text="Poista pakka" />
                   <Button fx:id="peruutaPainike" mnemonicParsing="false" text="Peruuta" />
                </children>
             </HBox>
