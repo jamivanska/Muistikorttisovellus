@@ -1,10 +1,11 @@
 package fi.jyu.it.ohjelmointi2.jamivanska.muistikorttisovellus.model;
 
+import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.StringProperty;
 
 public class Kortti {
-    private StringProperty kasite;
-    private StringProperty selite;
+    private StringProperty kasite = new SimpleStringProperty("");
+    private StringProperty selite = new SimpleStringProperty("");
 
     public Kortti(String kasite, String selite) {
         setKasite(kasite);
@@ -32,7 +33,7 @@ public class Kortti {
     }
 
     private void naytaKasite() {
-        IO.println(this.kasite);
+        IO.println(getKasite());
     }
 
     private void naytaSelite() {

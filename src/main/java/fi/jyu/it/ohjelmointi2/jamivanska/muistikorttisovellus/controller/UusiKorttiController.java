@@ -12,6 +12,7 @@ import javafx.stage.Stage;
 
 import java.net.URL;
 import java.util.ResourceBundle;
+import java.util.function.Consumer;
 
 public class UusiKorttiController implements Initializable {
     Kortti muokattavakortti;
@@ -28,29 +29,51 @@ public class UusiKorttiController implements Initializable {
 
     private Korttipakka korttipakka = new Korttipakka();
 
+    private Consumer<Kortti> korttiCallback;
+
     @Override
     public void initialize(URL location, ResourceBundle resources) {
-        lisaaKorttiPakkaanPainike.setOnAction(event -> lisaaKortti(muokattavaPakka));
+        lisaaKorttiPakkaanPainike.setOnAction(event -> lisaaKortti());
         peruutaPainike.setOnAction(event -> sulje());
     }
 
     public void sulje() {
-        Scene scene = kasiteKentta.getScene();
+        Scene scene = seliteLaatikko.getScene();
         Stage ikkuna = (Stage) scene.getWindow();
         ikkuna.close();
-    }
-
-    public void lisaaKortti(Korttipakka kp) {
-        String kasite = kasiteKentta.getText();
-        String selite = seliteLaatikko.getText();
-        kp.lisaaKortti(kasite, selite);
-        kasiteKentta.clear();
-        seliteLaatikko.clear();
     }
 
     public void luoKortti(Kortti k) {
 
 
+    }
+
+    public void setKorttiCallback(Consumer<Kortti> callback) {
+        this.korttiCallback = callback;
+    }
+
+    public void lisaaKortti() {
+        String kasite = kasiteKentta.getText();
+        String selite = seliteLaatikko.getText();
+
+        if (kasite == null || kasite.isBlank()) {
+            return;
+        } else if (selite == null || selite.isBlank()) {
+            return;
+        }
+
+        kasite = kasite.trim();
+        selite = selite.trim();
+
+        Kortti uusiKortti = new Kortti(kasite, selite);
+
+        if (korttiCallback != null) {
+            korttiCallback.accept(uusiKortti);
+        }
+
+        kasiteKentta.clear();
+        seliteLaatikko.clear();
+        kasiteKentta.requestFocus();
     }
 
 }

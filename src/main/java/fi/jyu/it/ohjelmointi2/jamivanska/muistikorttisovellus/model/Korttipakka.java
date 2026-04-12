@@ -18,23 +18,11 @@ public class Korttipakka {
                 }
             );
 
+    public Korttipakka() {}
 
-/*    public Korttipakka(String otsikko, String kuvaus) {
-        korttilista.addListener((ListChangeListener<Kortti>) change ->
-        {
-            tallenna();
-        });
-    }
-
- */
-
-    @SuppressWarnings("unused")
-    public Korttipakka() {
-   /*     korttiLista.addListener((ListChangeListener<Kortti>) change ->
-        {tallenna();
-        });
-
-    */
+    public Korttipakka(String otsikko, String kuvaus) {
+        setOtsikko(otsikko);
+        setKuvaus(kuvaus);
     }
 
 
@@ -42,10 +30,6 @@ public class Korttipakka {
     private StringProperty kuvaus = new SimpleStringProperty();
     private ListProperty<Kortti> kortit;
 
-    public Korttipakka(String otsikko, String kuvaus) {
-        setOtsikko(otsikko);
-        setKuvaus(kuvaus);
-    }
 
     public String getOtsikko() { return otsikko.get(); }
     public void setOtsikko(String otsikko) { this.otsikko.set(otsikko); }
@@ -55,19 +39,12 @@ public class Korttipakka {
     public void setKuvaus(String kuvaus) { this.kuvaus.set(kuvaus); }
     public StringProperty kuvausProperty() {return this.kuvaus; }
 
-    public List<Kortti> getKortit() { return kortit; }
+    public ObservableList<Kortti> getKortit() { return kortit; }
     public ListProperty<Kortti> kortitProperty() {return this.kortit; }
 
-    public void lisaaKortti(String kasite, String selite) {
-        if (kasite == null || kasite.isBlank()) {
-            return;
-        } else if (selite == null || selite.isBlank()) {
-            return;
-        }
-        kasite = kasite.trim();
-        selite = selite.trim();
-        korttiLista.add(new Kortti(kasite, selite));
-    }
+public void lisaaKorttiPakkaan(Kortti k) {
+        korttiLista.add(k);
+}
 
 
 

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.VBox?>
+
+
+<VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="320.0" prefWidth="240.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="fi.jyu.it.ohjelmointi2.jamivanska.muistikorttisovellus.controller.KorttiController">
+   <children>
+      <VBox alignment="CENTER" minHeight="-Infinity" minWidth="-Infinity" prefHeight="120.0">
+         <children>
+            <Label fx:id="kortinKasite" />
+         </children>
+      </VBox>
+      <Separator prefWidth="200.0" />
+      <VBox alignment="CENTER" minHeight="-Infinity" minWidth="-Infinity" prefHeight="200.0">
+         <children>
+            <Label fx:id="kortinSelite" />
+         </children>
+      </VBox>
+   </children>
+</VBox>
