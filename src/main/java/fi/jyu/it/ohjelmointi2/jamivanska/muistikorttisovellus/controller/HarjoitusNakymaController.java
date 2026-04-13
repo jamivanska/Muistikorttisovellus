@@ -19,10 +19,12 @@ public class HarjoitusNakymaController implements Initializable {
     private Button edellinenPainike;
     @FXML
     private Button seuraavaPainike;
+    @FXML
+    private Label montakoMonestaLabel;
 
-    private Korttipakka harjoiteltavaPakka;
     private List<Kortti> sekoitettuPakka;
     private Kortti harjoiteltavaKortti;
+    private int nykyinenIndeksi = 0;
 
     @Override
     public void initialize(URL url, ResourceBundle resources) {
@@ -48,45 +50,35 @@ public class HarjoitusNakymaController implements Initializable {
             return;
         }
 
-        harjoiteltavaPakka = kp;
         sekoitettuPakka = kp.sekoitaPakka();
         harjoiteltavaKortti = sekoitettuPakka.getFirst();
         nakyvaTeksti.setText(harjoiteltavaKortti.getKasite());
+        montakoMonestaLabel.setText("1/" + sekoitettuPakka.size());
         edellinenPainike.setDisable(true);
 
 
     }
 
+    private void paivitaNaytto() {
+        harjoiteltavaKortti = sekoitettuPakka.get(nykyinenIndeksi);
+        nakyvaTeksti.setText(harjoiteltavaKortti.getKasite());
+        montakoMonestaLabel.setText((nykyinenIndeksi + 1) + "/" + sekoitettuPakka.size());
+
+        edellinenPainike.setDisable(nykyinenIndeksi == 0);
+        seuraavaPainike.setDisable((nykyinenIndeksi == sekoitettuPakka.size() - 1));
+    }
+
     private void naytaSeuraavaKortti() {
-        int harjoitusKortinIndeksi = harjoiteltavaPakka.getKortit().indexOf(harjoiteltavaKortti);
-
-        if (harjoiteltavaPakka.getKortit().size() == harjoitusKortinIndeksi) {
-            return;
+        if (nykyinenIndeksi < sekoitettuPakka.size() - 1) {
+            nykyinenIndeksi++;
+            paivitaNaytto();
         }
-
-        harjoiteltavaKortti = harjoiteltavaPakka.getKortit().get(harjoitusKortinIndeksi + 1);
-
-        if (harjoiteltavaPakka.getKortit().size() -1 <= harjoitusKortinIndeksi + 1) {
-            seuraavaPainike.setDisable(true);
-        } else { edellinenPainike.setDisable(false); }
-
-        kaannaKortti();
     }
 
     private void naytaEdellinenKortti() {
-        int harjoitusKortinIndeksi = harjoiteltavaPakka.getKortit().indexOf(harjoiteltavaKortti);
-
-        if (harjoitusKortinIndeksi == 0) {
-            edellinenPainike.setDisable(true);
-            return;
+        if (nykyinenIndeksi > 0) {
+            nykyinenIndeksi--;
+            paivitaNaytto();
         }
-
-        harjoiteltavaKortti = harjoiteltavaPakka.getKortit().get(harjoitusKortinIndeksi - 1);
-
-        if (0 >= harjoitusKortinIndeksi - 1) {
-            edellinenPainike.setDisable(true);
-        } else { seuraavaPainike.setDisable(false); }
-
-        kaannaKortti();
     }
 }

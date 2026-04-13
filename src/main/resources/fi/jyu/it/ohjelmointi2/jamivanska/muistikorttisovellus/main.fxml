@@ -6,26 +6,30 @@
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
-<VBox alignment="CENTER" minHeight="-Infinity" minWidth="-Infinity" prefHeight="450.0" prefWidth="500.0" spacing="60.0" style="-fx-background-color: #6644FF;" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="fi.jyu.it.ohjelmointi2.jamivanska.muistikorttisovellus.controller.MainController">
+<VBox alignment="CENTER" minHeight="-Infinity" minWidth="-Infinity" prefHeight="450.0" prefWidth="500.0" spacing="60.0" style="-fx-background-color: #aabbee;" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="fi.jyu.it.ohjelmointi2.jamivanska.muistikorttisovellus.controller.MainController">
     <padding>
         <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
     </padding>
 
-    <Label style="-fx-font-weight: bold;" text="Suuri ja mahtava muistikorttisovellus!" underline="true" />
-   <TableView fx:id="korttipakkaLista" prefHeight="200.0" prefWidth="200.0" />
+    <Label prefHeight="55.0" prefWidth="392.0" style="-fx-font-weight: bold;" text="Suuri ja mahtava muistikorttisovellus!" textAlignment="CENTER" underline="true" wrapText="true">
+      <font>
+         <Font size="22.0" />
+      </font></Label>
+   <TableView fx:id="korttipakkaLista" prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #9988ee; -fx-border-color: #a255b3; -fx-border-width: 2;" />
    <VBox prefHeight="200.0" prefWidth="100.0">
       <children>
          <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="30.0" VBox.vgrow="ALWAYS">
             <children>
-               <Button fx:id="harjoittelePakallaPainike" mnemonicParsing="false" style="-fx-alignment: middle;" text="Harjoittele korttipakalla" />
-                <Button fx:id="uusiKorttipakkaPainike" alignment="BOTTOM_LEFT" style="-fx-background-color: #AABBCC; -fx-text-fill: #000000;" text="Lisää uusi korttipakka" />
+               <Button fx:id="harjoittelePakallaPainike" mnemonicParsing="false" style="-fx-background-color: #aa88ff; -fx-border-color: #bb3aba; -fx-border-width: 2; -fx-border-radius: 5;" text="Harjoittele korttipakalla" />
+                <Button fx:id="uusiKorttipakkaPainike" alignment="BOTTOM_LEFT" style="-fx-background-color: lightgreen; -fx-border-color: green; -fx-border-width: 2; -fx-border-radius: 5; -fx-text-fill: #000000;" text="Lisää uusi korttipakka" />
             </children>
          </HBox>
          <HBox alignment="TOP_CENTER" prefHeight="87.0" prefWidth="460.0" spacing="30.0" VBox.vgrow="ALWAYS">
             <children>
-               <Button fx:id="muokkaaPakkaaPainike" mnemonicParsing="false" text="Muokkaa korttipakkaa" />
-               <Button fx:id="poistaPakkaPainike" mnemonicParsing="false" text="Poista korttipakka" />
+               <Button fx:id="muokkaaPakkaaPainike" mnemonicParsing="false" style="-fx-background-color: #deed88; -fx-border-color: #ffff00; -fx-border-radius: 5; -fx-border-width: 2;" text="Muokkaa korttipakkaa" />
+               <Button fx:id="poistaPakkaPainike" mnemonicParsing="false" style="-fx-background-color: #ffaaaa; -fx-border-color: #ba3254; -fx-border-width: 2; -fx-border-radius: 5;" text="Poista korttipakka" />
             </children>
          </HBox>
       </children>

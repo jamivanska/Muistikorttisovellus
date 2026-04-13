@@ -5,8 +5,7 @@
 <?import javafx.scene.control.Separator?>
 <?import javafx.scene.layout.VBox?>
 
-
-<VBox alignment="TOP_RIGHT" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="220.0" prefWidth="160.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="fi.jyu.it.ohjelmointi2.jamivanska.muistikorttisovellus.controller.KorttiController">
+<VBox alignment="TOP_RIGHT" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="220.0" prefWidth="160.0" style="-fx-border-width: 2; -fx-border-color: #222288; -fx-border-style: solid; -fx-border-radius: 10; -fx-background-color: #99aadd;" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="fi.jyu.it.ohjelmointi2.jamivanska.muistikorttisovellus.controller.KorttiController">
    <children>
       <Button fx:id="poistaKorttiPainike" mnemonicParsing="false" onAction="#poistaKortti" text="X" />
       <VBox alignment="CENTER" minHeight="-Infinity" minWidth="-Infinity" prefHeight="71.0" prefWidth="161.0">

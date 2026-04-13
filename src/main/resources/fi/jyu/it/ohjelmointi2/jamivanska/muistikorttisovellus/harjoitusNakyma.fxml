@@ -5,26 +5,60 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
 
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="fi.jyu.it.ohjelmointi2.jamivanska.muistikorttisovellus.controller.HarjoitusNakymaController">
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" style="-fx-background-color: #aabbee;" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="fi.jyu.it.ohjelmointi2.jamivanska.muistikorttisovellus.controller.HarjoitusNakymaController">
    <children>
-      <Pane prefHeight="71.0" prefWidth="600.0">
+      <Pane prefHeight="71.0" prefWidth="600.0" style="-fx-background-color: #aabbee;">
          <children>
-            <Label layoutX="272.0" layoutY="27.0" text="Harjoittele" />
+            <Label layoutX="224.0" layoutY="13.0" text="Harjoittele">
+               <font>
+                  <Font name="System Bold" size="30.0" />
+               </font>
+            </Label>
          </children>
       </Pane>
-      <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" VBox.vgrow="ALWAYS">
+      <HBox alignment="CENTER" prefHeight="155.0" prefWidth="600.0" style="-fx-background-color: #99aadd; -fx-border-color: #323267; -fx-border-radius: 3; -fx-border-width: 2;" VBox.vgrow="ALWAYS">
          <children>
-            <Label fx:id="nakyvaTeksti" />
+            <Label fx:id="nakyvaTeksti">
+               <font>
+                  <Font name="System Italic" size="30.0" />
+               </font>
+            </Label>
          </children>
       </HBox>
-      <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="10.0" VBox.vgrow="NEVER">
+      <VBox prefHeight="148.0" prefWidth="600.0">
          <children>
-            <Button fx:id="edellinenPainike" mnemonicParsing="false" text="&lt;" />
-            <Button fx:id="kaannaKorttiPainike" mnemonicParsing="false" text="Käännä kortti" />
-            <Button fx:id="seuraavaPainike" mnemonicParsing="false" text="&gt;" />
+            <HBox alignment="CENTER" prefHeight="85.0" prefWidth="600.0" style="-fx-background-color: #aabbee;">
+               <children>
+                  <Label fx:id="montakoMonestaLabel" wrapText="true">
+                     <font>
+                        <Font name="System Bold" size="25.0" />
+                     </font>
+                  </Label>
+               </children>
+            </HBox>
+            <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="10.0" style="-fx-background-color: #aabbee;" VBox.vgrow="NEVER">
+               <children>
+                  <Button fx:id="edellinenPainike" mnemonicParsing="false" text="&lt;">
+                     <font>
+                        <Font name="System Bold Italic" size="15.0" />
+                     </font>
+                  </Button>
+                  <Button fx:id="kaannaKorttiPainike" mnemonicParsing="false" text="Käännä kortti">
+                     <font>
+                        <Font name="System Bold Italic" size="20.0" />
+                     </font>
+                  </Button>
+                  <Button fx:id="seuraavaPainike" mnemonicParsing="false" text="&gt;">
+                     <font>
+                        <Font name="System Bold Italic" size="15.0" />
+                     </font>
+                  </Button>
+               </children>
+            </HBox>
          </children>
-      </HBox>
+      </VBox>
    </children>
 </VBox>

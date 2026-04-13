@@ -30,21 +30,15 @@ public class EditPakkaController implements Initializable {
     @FXML
     private TextField kuvaus;
     @FXML
-    private ScrollPane korttinakyma;
-    @FXML
     private Button lisaaKorttiPakkaan;
     @FXML
     private Button lisaaPakkaPainike;
     @FXML
     private Button peruutaPainike;
     @FXML
-    private Button poistakorttiPainike;
-    @FXML
     private HBox korttiSailo;
 
     private Consumer<Korttipakka> onPakkaValmis;
-
-    private Korttipakkakokoelma korttipakat = new Korttipakkakokoelma();
     private Korttipakka kasiteltavaKorttipakka;
 
     public void initialize(URL location, ResourceBundle resources) {
@@ -52,7 +46,7 @@ public class EditPakkaController implements Initializable {
 
 
         lisaaPakkaPainike.setOnAction(event -> kasittelePakkaa());
-        lisaaKorttiPakkaan.setOnAction(event -> kasittelePakkaa());
+        lisaaKorttiPakkaan.setOnAction(event -> avaaUudenKortinLuonti());
         peruutaPainike.setOnAction(event -> sulje());}
 
 
@@ -83,10 +77,6 @@ public class EditPakkaController implements Initializable {
         String otsikko = this.otsikko.getText();
         String kuvaus = this.kuvaus.getText();
 
-        if (otsikko.isBlank()) {
-            return;
-        }
-
         if (kasiteltavaKorttipakka == null) {
             // LUODAAN UUSI PAKKA:
             Korttipakka uusiPakka = new Korttipakka(otsikko, kuvaus);
@@ -106,6 +96,29 @@ public class EditPakkaController implements Initializable {
         sulje();
     }
 
+    public void avaaUudenKortinLuonti() {
+        try {
+            FXMLLoader loader = new FXMLLoader(App.class.getResource("editKortti.fxml"));
+            Parent root = loader.load();
+            Scene scene = new Scene(root);
+
+            EditKorttiController controller = loader.getController();
+            controller.setKorttiCallback(uusiKortti -> {
+                kasiteltavaKorttipakka.lisaaKorttiPakkaan(uusiKortti);
+                lisaaKorttiNakymaan(uusiKortti);
+            });
+
+            Stage stage = new Stage();
+            stage.setScene(scene);
+            stage.setTitle("Luo uusi kortti");
+            stage.initModality(Modality.APPLICATION_MODAL);
+            stage.show();
+
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
 
     public void setKorttipakka(Korttipakka kp) {
         if (kp == null) { return; }
@@ -115,7 +128,6 @@ public class EditPakkaController implements Initializable {
         kuvaus.setText(kp.getKuvaus());
 
         korttiSailo.getChildren().clear();
-
         for (Kortti k : kp.getKortit()) {
             lisaaKorttiNakymaan(k);
         }
