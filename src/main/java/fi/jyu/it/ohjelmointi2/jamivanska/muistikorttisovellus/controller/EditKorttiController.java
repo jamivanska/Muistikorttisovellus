@@ -43,10 +43,6 @@ public class EditKorttiController implements Initializable {
         ikkuna.close();
     }
 
-    public void luoKortti(Kortti k) {
-
-
-    }
 
     public void setKorttiCallback(Consumer<Kortti> callback) {
         this.korttiCallback = callback;

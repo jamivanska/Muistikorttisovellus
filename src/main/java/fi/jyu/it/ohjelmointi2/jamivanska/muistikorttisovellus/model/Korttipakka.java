@@ -10,7 +10,9 @@ import javafx.collections.ListChangeListener;
 import javafx.collections.ObservableList;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
+import java.util.Random;
 
 public class Korttipakka {
     private ObservableList<Kortti> kortit
@@ -51,6 +53,13 @@ public class Korttipakka {
 
 public void lisaaKorttiPakkaan(Kortti k) {
         kortit.add(k);
+}
+
+public List<Kortti> sekoitaPakka() {
+    Collections.shuffle(this.getKortit());
+    List<Kortti> korttiPakkaKopio = this.getKortit();
+    Collections.shuffle(korttiPakkaKopio);
+    return korttiPakkaKopio;
 }
 
 }

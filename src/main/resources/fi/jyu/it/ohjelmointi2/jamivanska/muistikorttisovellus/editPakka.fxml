@@ -18,7 +18,7 @@
             <TextField fx:id="kuvaus" promptText="Kuvaus (valinnainen)" />
          </children>
       </HBox>
-      <ScrollPane fx:id="korttinakyma" hbarPolicy="ALWAYS" prefHeight="200.0" prefWidth="200.0" vbarPolicy="NEVER">
+      <ScrollPane fx:id="korttinakyma" hbarPolicy="ALWAYS" minHeight="-Infinity" minWidth="-Infinity" prefHeight="220.0" prefWidth="600.0" vbarPolicy="NEVER">
          <content>
             <HBox fx:id="korttiSailo" alignment="CENTER" />
          </content></ScrollPane>

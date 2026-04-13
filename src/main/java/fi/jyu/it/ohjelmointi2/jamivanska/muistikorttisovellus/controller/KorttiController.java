@@ -30,11 +30,8 @@ public class KorttiController {
     }
 
     public void poistaKortti() {
-        System.out.println("DEBUG: Kortin poistonappia painettu!");
         if (onPoisto != null) {
             onPoisto.run();
-        } else {
-            System.out.println("DEBUG: onPoisto-callback on NULL!");
         }
     }
 }

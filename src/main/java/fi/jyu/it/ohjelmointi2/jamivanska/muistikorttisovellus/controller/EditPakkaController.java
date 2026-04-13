@@ -52,7 +52,7 @@ public class EditPakkaController implements Initializable {
 
 
         lisaaPakkaPainike.setOnAction(event -> kasittelePakkaa());
-        lisaaKorttiPakkaan.setOnAction(event -> avaaUudenKortinLuonti());
+        lisaaKorttiPakkaan.setOnAction(event -> kasittelePakkaa());
         peruutaPainike.setOnAction(event -> sulje());}
 
 
@@ -78,6 +78,7 @@ public class EditPakkaController implements Initializable {
         korttiSailo.getChildren().remove(korttiKomponentti);
     }
 
+
     public void kasittelePakkaa() {
         String otsikko = this.otsikko.getText();
         String kuvaus = this.kuvaus.getText();
@@ -85,7 +86,6 @@ public class EditPakkaController implements Initializable {
         if (otsikko.isBlank()) {
             return;
         }
-
 
         if (kasiteltavaKorttipakka == null) {
             // LUODAAN UUSI PAKKA:
@@ -106,46 +106,13 @@ public class EditPakkaController implements Initializable {
         sulje();
     }
 
-    public void avaaUudenKortinLuonti() {
-        try {
-            FXMLLoader loader = new FXMLLoader(App.class.getResource("editKortti.fxml"));
-            Parent root = loader.load();
-            Scene scene = new Scene(root);
-
-            EditKorttiController controller = loader.getController();
-            controller.setKorttiCallback(uusiKortti -> {
-                kasiteltavaKorttipakka.lisaaKorttiPakkaan(uusiKortti);
-                lisaaKorttiNakymaan(uusiKortti);
-            });
-
-            Stage stage = new Stage();
-            stage.setScene(scene);
-            stage.setTitle("Luo uusi kortti");
-            stage.initModality(Modality.APPLICATION_MODAL);
-            stage.show();
-
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-    }
-
-
 
     public void setKorttipakka(Korttipakka kp) {
-        if (kp == null) {
-            System.out.println("DEBUG: Annettu pakka on NULL!");
-            return; }
+        if (kp == null) { return; }
 
         kasiteltavaKorttipakka = kp;
-        System.out.println("DEBUG: Ladataan pakkaa: " + kp.getOtsikko());
-        System.out.println("DEBUG: Kortteja pakassa: " + kp.getKortit().size());
         otsikko.setText(kp.getOtsikko());
         kuvaus.setText(kp.getKuvaus());
-
-        if (korttiSailo == null) {
-            System.out.println("DEBUG: VIRHE! korttiSailo on NULL. Tarkista fx:id FXML-tiedostossa.");
-            return;
-        }
 
         korttiSailo.getChildren().clear();
 

@@ -122,7 +122,29 @@ public class MainController implements Initializable {
     }
 
     public void harjoittelePakalla() {
+        Korttipakka valittuPakka = korttipakkaLista.getSelectionModel().getSelectedItem();
 
+        if (valittuPakka == null) {
+            return;
+        }
+
+        try {
+            Stage stage = new Stage();
+            FXMLLoader loader = new FXMLLoader(App.class.getResource("harjoitusNakyma.fxml"));
+            Parent root = loader.load();
+            Scene scene = new Scene(root);
+
+            HarjoitusNakymaController controller = loader.getController();
+            controller.setKorttipakka(valittuPakka);
+
+            stage.setScene(scene);
+            stage.setTitle("Harjoitellaan korttipakkaa");
+            stage.initModality(Modality.APPLICATION_MODAL);
+            stage.show();
+
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     private void poistaPakka() {

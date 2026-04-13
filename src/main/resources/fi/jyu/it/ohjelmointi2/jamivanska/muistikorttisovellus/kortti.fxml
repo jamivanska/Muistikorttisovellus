@@ -6,18 +6,18 @@
 <?import javafx.scene.layout.VBox?>
 
 
-<VBox alignment="TOP_RIGHT" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="320.0" prefWidth="240.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="fi.jyu.it.ohjelmointi2.jamivanska.muistikorttisovellus.controller.KorttiController">
+<VBox alignment="TOP_RIGHT" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="220.0" prefWidth="160.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="fi.jyu.it.ohjelmointi2.jamivanska.muistikorttisovellus.controller.KorttiController">
    <children>
       <Button fx:id="poistaKorttiPainike" mnemonicParsing="false" onAction="#poistaKortti" text="X" />
-      <VBox alignment="CENTER" minHeight="-Infinity" minWidth="-Infinity" prefHeight="120.0">
+      <VBox alignment="CENTER" minHeight="-Infinity" minWidth="-Infinity" prefHeight="71.0" prefWidth="161.0">
          <children>
-            <Label fx:id="kortinKasite" />
+            <Label fx:id="kortinKasite" wrapText="true" />
          </children>
       </VBox>
       <Separator prefWidth="200.0" />
-      <VBox alignment="CENTER" minHeight="-Infinity" minWidth="-Infinity" prefHeight="200.0">
+      <VBox alignment="CENTER" minHeight="-Infinity" minWidth="-Infinity" prefHeight="121.0" prefWidth="160.0">
          <children>
-            <Label fx:id="kortinSelite" />
+            <Label fx:id="kortinSelite" wrapText="true" />
          </children>
       </VBox>
    </children>
