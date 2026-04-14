@@ -53,9 +53,10 @@ public class EditKorttiController implements Initializable {
         String selite = seliteLaatikko.getText();
 
         if (kasite == null || kasite.isBlank()) {
-            return;
-        } else if (selite == null || selite.isBlank()) {
-            return;
+            throw new IllegalArgumentException("Käsite ei voi olla tyhjä!");
+        }
+        if (selite == null || selite.isBlank()) {
+            throw new IllegalArgumentException("Selite ei voi olla tyhjä!");
         }
 
         kasite = kasite.trim();

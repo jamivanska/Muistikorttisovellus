@@ -8,6 +8,9 @@ public class Kortti {
     private StringProperty selite = new SimpleStringProperty("");
 
     public Kortti(String kasite, String selite) {
+        if ( kasite.isBlank() || selite.isBlank() ) {
+            throw new IllegalArgumentException("Korttia ei voi tallentaa tyhjänä!");
+        }
         setKasite(kasite);
         setSelite(selite);
     }
@@ -23,20 +26,4 @@ public class Kortti {
     public void setSelite(String selite) { this.selite.set(selite); }
     public StringProperty seliteProperty() {return this.selite; }
 
-
-
-
-    public void naytaKortti() {
-        naytaKasite();
-        IO.readln("Käännä kortti painamalla Enteriä.");
-        naytaSelite();
-    }
-
-    private void naytaKasite() {
-        IO.println(getKasite());
-    }
-
-    private void naytaSelite() {
-        IO.println(this.selite);
-    }
 }
