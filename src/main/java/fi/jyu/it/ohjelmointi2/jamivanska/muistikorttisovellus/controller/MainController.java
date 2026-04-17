@@ -3,15 +3,14 @@ package fi.jyu.it.ohjelmointi2.jamivanska.muistikorttisovellus.controller;
 import fi.jyu.it.ohjelmointi2.jamivanska.muistikorttisovellus.App;
 import fi.jyu.it.ohjelmointi2.jamivanska.muistikorttisovellus.model.Korttipakka;
 import fi.jyu.it.ohjelmointi2.jamivanska.muistikorttisovellus.model.Korttipakkakokoelma;
-import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
+
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 
 import java.io.IOException;
 import java.net.URL;
-import java.util.Comparator;
+
 import java.util.ResourceBundle;
 
 import javafx.scene.Parent;
@@ -23,8 +22,6 @@ import javafx.stage.Modality;
 import javafx.stage.Stage;
 
 public class MainController implements Initializable {
-    private ObservableList<Korttipakka> pakat = FXCollections.observableArrayList();
-
     @FXML
     private Button uusiKorttipakkaPainike;
     @FXML
@@ -35,7 +32,7 @@ public class MainController implements Initializable {
     private Button poistaPakkaPainike;
     @FXML
     private TableView<Korttipakka> korttipakkaLista;
-    private Korttipakkakokoelma korttipakat = new Korttipakkakokoelma();
+    private final Korttipakkakokoelma korttipakat = new Korttipakkakokoelma();
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
@@ -70,6 +67,7 @@ public class MainController implements Initializable {
 
             controller.setOnPakkaValmis(uusiPakka -> {
                 korttipakat.getPakat().add(uusiPakka);
+                korttipakat.tallenna();
             });
 
             Stage dialogi = new Stage();

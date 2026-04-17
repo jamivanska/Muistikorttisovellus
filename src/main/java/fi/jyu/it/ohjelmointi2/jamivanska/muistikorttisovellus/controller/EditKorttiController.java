@@ -1,6 +1,5 @@
 package fi.jyu.it.ohjelmointi2.jamivanska.muistikorttisovellus.controller;
 
-import fi.jyu.it.ohjelmointi2.jamivanska.muistikorttisovellus.model.Korttipakka;
 import fi.jyu.it.ohjelmointi2.jamivanska.muistikorttisovellus.model.Kortti;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -15,9 +14,6 @@ import java.util.ResourceBundle;
 import java.util.function.Consumer;
 
 public class EditKorttiController implements Initializable {
-    Kortti muokattavakortti;
-
-    Korttipakka muokattavaPakka;
     @FXML
     private TextField kasiteKentta;
     @FXML
@@ -26,15 +22,13 @@ public class EditKorttiController implements Initializable {
     private Button lisaaKorttiPakkaanPainike;
     @FXML
     private Button peruutaPainike;
-
-    private Korttipakka korttipakka = new Korttipakka();
-
     private Consumer<Kortti> korttiCallback;
+    private Kortti muokattavaKortti;
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
-        lisaaKorttiPakkaanPainike.setOnAction(event -> lisaaKortti());
-        peruutaPainike.setOnAction(event -> sulje());
+        lisaaKorttiPakkaanPainike.setOnAction(_ -> lisaaKortti());
+        peruutaPainike.setOnAction(_ -> sulje());
     }
 
     public void sulje() {
@@ -46,6 +40,12 @@ public class EditKorttiController implements Initializable {
 
     public void setKorttiCallback(Consumer<Kortti> callback) {
         this.korttiCallback = callback;
+    }
+
+    public void setKortti(Kortti k) {
+        muokattavaKortti = k;
+        kasiteKentta.setText(k.getKasite());
+        seliteLaatikko.setText(k.getSelite());
     }
 
     public void lisaaKortti() {
@@ -62,15 +62,26 @@ public class EditKorttiController implements Initializable {
         kasite = kasite.trim();
         selite = selite.trim();
 
-        Kortti uusiKortti = new Kortti(kasite, selite);
+        if (muokattavaKortti != null) {
+            muokattavaKortti.setKasite(kasite);
+            muokattavaKortti.setSelite(selite);
 
-        if (korttiCallback != null) {
-            korttiCallback.accept(uusiKortti);
+            if (korttiCallback != null) {
+                korttiCallback.accept(muokattavaKortti);
+            }
+
+            sulje();
+        } else {
+            Kortti uusiKortti = new Kortti(kasite, selite);
+
+            if (korttiCallback != null) {
+                korttiCallback.accept(uusiKortti);
+            }
+
+            kasiteKentta.clear();
+            seliteLaatikko.clear();
+            kasiteKentta.requestFocus();
         }
-
-        kasiteKentta.clear();
-        seliteLaatikko.clear();
-        kasiteKentta.requestFocus();
     }
 
 }

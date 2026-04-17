@@ -5,6 +5,7 @@ target/
 .kotlin
 
 Korttipakat.json
+/test/java/*
 
 ### IntelliJ IDEA ###
 .idea/modules.xml

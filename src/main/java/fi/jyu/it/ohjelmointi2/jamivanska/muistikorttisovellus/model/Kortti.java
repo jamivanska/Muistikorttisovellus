@@ -4,11 +4,11 @@ import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.StringProperty;
 
 public class Kortti {
-    private StringProperty kasite = new SimpleStringProperty("");
-    private StringProperty selite = new SimpleStringProperty("");
+    private final StringProperty kasite = new SimpleStringProperty("");
+    private final StringProperty selite = new SimpleStringProperty("");
 
     public Kortti(String kasite, String selite) {
-        if ( kasite.isBlank() || selite.isBlank() ) {
+        if (kasite.isBlank() || selite.isBlank()) {
             throw new IllegalArgumentException("Korttia ei voi tallentaa tyhjänä!");
         }
         setKasite(kasite);
@@ -16,14 +16,30 @@ public class Kortti {
     }
 
     @SuppressWarnings("unused")
-    public Kortti() {}
+    public Kortti() {
+    }
 
-    public String getKasite() { return kasite.get(); }
-    public void setKasite(String kasite) { this.kasite.set(kasite); }
-    public StringProperty kasiteProperty() {return this.kasite; }
+    public String getKasite() {
+        return kasite.get();
+    }
 
-    public String getSelite() { return selite.get(); }
-    public void setSelite(String selite) { this.selite.set(selite); }
-    public StringProperty seliteProperty() {return this.selite; }
+    public void setKasite(String kasite) {
+        this.kasite.set(kasite);
+    }
 
+    public StringProperty kasiteProperty() {
+        return this.kasite;
+    }
+
+    public String getSelite() {
+        return selite.get();
+    }
+
+    public void setSelite(String selite) {
+        this.selite.set(selite);
+    }
+
+    public StringProperty seliteProperty() {
+        return this.selite;
+    }
 }

@@ -3,17 +3,14 @@ package fi.jyu.it.ohjelmointi2.jamivanska.muistikorttisovellus.controller;
 import fi.jyu.it.ohjelmointi2.jamivanska.muistikorttisovellus.App;
 import fi.jyu.it.ohjelmointi2.jamivanska.muistikorttisovellus.model.Kortti;
 import fi.jyu.it.ohjelmointi2.jamivanska.muistikorttisovellus.model.Korttipakka;
-import fi.jyu.it.ohjelmointi2.jamivanska.muistikorttisovellus.model.Korttipakkakokoelma;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.TextField;
-import javafx.scene.control.ScrollPane;
 import javafx.scene.control.Button;
 import javafx.scene.layout.HBox;
-import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 
@@ -44,11 +41,10 @@ public class EditPakkaController implements Initializable {
     public void initialize(URL location, ResourceBundle resources) {
 
 
-
-        lisaaPakkaPainike.setOnAction(event -> kasittelePakkaa());
-        lisaaKorttiPakkaan.setOnAction(event -> avaaUudenKortinLuonti());
-        peruutaPainike.setOnAction(event -> sulje());}
-
+        lisaaPakkaPainike.setOnAction(_ -> kasittelePakkaa());
+        lisaaKorttiPakkaan.setOnAction(_ -> avaaUudenKortinLuonti());
+        peruutaPainike.setOnAction(_ -> sulje());
+    }
 
 
     private void lisaaKorttiNakymaan(Kortti k) {
@@ -59,7 +55,21 @@ public class EditPakkaController implements Initializable {
             KorttiController controller = loader.getController();
             controller.naytaKortti(k);
 
-            controller.setOnPoisto(() -> poistaKortti(k, korttiElementti) );
+            controller.setOnPoisto(() -> {
+                poistaKortti(k, korttiElementti);
+
+                if (onPakkaValmis != null) {
+                    onPakkaValmis.accept(kasiteltavaKorttipakka);
+                }
+            });
+
+            controller.setOnMuokkaus(() -> {
+                controller.naytaKortti(k);
+
+                if (onPakkaValmis != null) {
+                    onPakkaValmis.accept(kasiteltavaKorttipakka);
+                }
+            });
 
             korttiSailo.getChildren().add(korttiElementti);
         } catch (IOException e) {
@@ -77,21 +87,11 @@ public class EditPakkaController implements Initializable {
         String otsikko = this.otsikko.getText();
         String kuvaus = this.kuvaus.getText();
 
-        if (kasiteltavaKorttipakka == null) {
-            // LUODAAN UUSI PAKKA:
-            Korttipakka uusiPakka = new Korttipakka(otsikko, kuvaus);
-            uusiPakka.getKortit().addAll(uusiPakka.getKortit());
-            if (onPakkaValmis != null) {
-                onPakkaValmis.accept(uusiPakka);
-            }
-        } else {
-            // MUOKATAAN OLEMASSAOLEVAA PAKKAA:
-            kasiteltavaKorttipakka.setOtsikko(otsikko);
-            kasiteltavaKorttipakka.setKuvaus(kuvaus);
 
-            if (onPakkaValmis != null) {
-                onPakkaValmis.accept(kasiteltavaKorttipakka);
-            }
+        // LUODAAN UUSI PAKKA:
+        Korttipakka uusiPakka = new Korttipakka(otsikko, kuvaus);
+        if (onPakkaValmis != null) {
+            onPakkaValmis.accept(uusiPakka);
         }
         sulje();
     }
@@ -112,7 +112,7 @@ public class EditPakkaController implements Initializable {
             stage.setScene(scene);
             stage.setTitle("Luo uusi kortti");
             stage.initModality(Modality.APPLICATION_MODAL);
-            stage.show();
+            stage.showAndWait();
 
         } catch (IOException e) {
             throw new RuntimeException(e);
@@ -121,7 +121,9 @@ public class EditPakkaController implements Initializable {
 
 
     public void setKorttipakka(Korttipakka kp) {
-        if (kp == null) { return; }
+        if (kp == null) {
+            return;
+        }
 
         kasiteltavaKorttipakka = kp;
         otsikko.setText(kp.getOtsikko());
@@ -142,7 +144,6 @@ public class EditPakkaController implements Initializable {
     public void setOnPakkaValmis(Consumer<Korttipakka> callback) {
         this.onPakkaValmis = callback;
     }
-
 
 
 }

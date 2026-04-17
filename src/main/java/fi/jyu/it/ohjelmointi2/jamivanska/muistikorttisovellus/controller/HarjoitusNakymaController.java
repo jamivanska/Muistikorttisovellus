@@ -4,8 +4,10 @@ import fi.jyu.it.ohjelmointi2.jamivanska.muistikorttisovellus.model.Kortti;
 import fi.jyu.it.ohjelmointi2.jamivanska.muistikorttisovellus.model.Korttipakka;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.stage.Stage;
 
 import java.net.URL;
 import java.util.*;
@@ -21,6 +23,8 @@ public class HarjoitusNakymaController implements Initializable {
     private Button seuraavaPainike;
     @FXML
     private Label montakoMonestaLabel;
+    @FXML
+    private Button paataHarjoitusPainike;
 
     private List<Kortti> sekoitettuPakka;
     private Kortti harjoiteltavaKortti;
@@ -32,6 +36,7 @@ public class HarjoitusNakymaController implements Initializable {
         kaannaKorttiPainike.setOnAction(event -> kaannaKortti());
         seuraavaPainike.setOnAction(event -> naytaSeuraavaKortti());
         edellinenPainike.setOnAction(event -> naytaEdellinenKortti());
+        paataHarjoitusPainike.setOnAction(event -> sulje());
     }
 
 
@@ -80,5 +85,12 @@ public class HarjoitusNakymaController implements Initializable {
             nykyinenIndeksi--;
             paivitaNaytto();
         }
+    }
+
+
+    private void sulje() {
+        Scene scene = nakyvaTeksti.getScene();
+        Stage ikkuna = (Stage) scene.getWindow();
+        ikkuna.close();
     }
 }

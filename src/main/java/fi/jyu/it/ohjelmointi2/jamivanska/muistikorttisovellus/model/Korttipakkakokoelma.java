@@ -1,15 +1,13 @@
 package fi.jyu.it.ohjelmointi2.jamivanska.muistikorttisovellus.model;
 
 import javafx.beans.Observable;
-import javafx.beans.property.SimpleStringProperty;
-import javafx.beans.property.StringProperty;
+
 import javafx.collections.FXCollections;
 import javafx.collections.ListChangeListener;
 import javafx.collections.ObservableList;
 import tools.jackson.core.JacksonException;
 import tools.jackson.core.type.TypeReference;
 import tools.jackson.databind.ObjectMapper;
-import tools.jackson.databind.SerializationFeature;
 import tools.jackson.databind.json.JsonMapper;
 
 import java.nio.file.Files;
@@ -18,9 +16,7 @@ import java.util.List;
 
 public class Korttipakkakokoelma {
 
-    private Korttipakka korttipakka;
-    @SuppressWarnings("FieldMayBeFinal")
-    private ObservableList<Korttipakka> pakat
+    private final ObservableList<Korttipakka> pakat
             = FXCollections.observableArrayList(korttipakka -> new Observable[]{
             korttipakka.otsikkoProperty(),
             korttipakka.kuvausProperty(),
@@ -28,31 +24,33 @@ public class Korttipakkakokoelma {
         }
     );
 
-    private final Path tiedostopolku = Path.of("Korttipakat.json");
+    private Path tiedostopolku = Path.of("Korttipakat.json");
     private final ObjectMapper mapper = JsonMapper.builder().build();
 
-   /* public Korttipakkakokoelma() {
-        pakat.addListener((ListChangeListener<Korttipakka>) change -> {
-           while (change.next()) {
-               if (change.wasAdded() || change.wasRemoved() || change.wasUpdated()) {
-                   tallenna();
-               }
-           }
-        });
-    }
-    */
-
     public Korttipakkakokoelma() {
-        mapper.registeredModules();
+        this("Korttipakat.json");
     }
+    public Korttipakkakokoelma(String polku)
+    {
+        tiedostopolku = Path.of(polku);
+        pakat.addListener((ListChangeListener<Korttipakka>) _ -> tallenna());
+    }
+
 
 
     public ObservableList<Korttipakka> getPakat() {
         return pakat;
     }
 
+
     public void tallenna() {
-        mapper.writeValue(tiedostopolku, pakat);
+        try {
+            //if ( {
+                mapper.writeValue(tiedostopolku.toFile(), pakat);
+            //}
+        }        catch (JacksonException je) {
+            System.err.println("Korttipakka ei voi tallentua tyhjänä!" + je.getMessage());
+        }
     }
 
     public void lataa() {
@@ -67,23 +65,19 @@ public class Korttipakkakokoelma {
         }
     }
 
-    public void lisaaPakka(String otsikko, String kuvaus) {
-       if (otsikko == null || otsikko.isBlank()) {
-           return;
-       } else if (kuvaus == null || kuvaus.isBlank()) {
-           return;
-       }
-       otsikko = otsikko.trim();
-       kuvaus = kuvaus.trim();
-
-       pakat.add(new Korttipakka(otsikko, kuvaus));
-    }
-
     public void poistaPakka(Korttipakka p) {
         if (p == null) {
             return;
         }
         pakat.remove(p);
+    }
+
+    public void lisaaPakka(Korttipakka kp) {
+        if (kp == null) {
+            return;
+        }
+
+        pakat.add(kp);
     }
 
 }
