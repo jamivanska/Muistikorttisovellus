@@ -59,11 +59,4 @@ public List<Kortti> sekoitaPakka() {
     return korttiPakkaKopio;
 }
 
-public void poistaKortti(Kortti k) {
-    if (k == null) {
-        return;
-    }
-    kortit.remove(k);
-}
-
 }

@@ -87,8 +87,6 @@ public class EditPakkaController implements Initializable {
         String otsikko = this.otsikko.getText();
         String kuvaus = this.kuvaus.getText();
 
-
-        // LUODAAN UUSI PAKKA:
         Korttipakka uusiPakka = new Korttipakka(otsikko, kuvaus);
         if (onPakkaValmis != null) {
             onPakkaValmis.accept(uusiPakka);

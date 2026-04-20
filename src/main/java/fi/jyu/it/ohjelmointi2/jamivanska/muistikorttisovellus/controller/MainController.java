@@ -49,10 +49,10 @@ public class MainController implements Initializable {
 
         korttipakat.lataa();
 
-        uusiKorttipakkaPainike.setOnAction(event -> avaaUudenPakanLuonti());
-        harjoittelePakallaPainike.setOnAction(event -> harjoittelePakalla());
-        muokkaaPakkaaPainike.setOnAction(event -> muokkaaPakkaa());
-        poistaPakkaPainike.setOnAction(event -> poistaPakka());
+        uusiKorttipakkaPainike.setOnAction(_ -> avaaUudenPakanLuonti());
+        harjoittelePakallaPainike.setOnAction(_ -> harjoittelePakalla());
+        muokkaaPakkaaPainike.setOnAction(_ -> muokkaaPakkaa());
+        poistaPakkaPainike.setOnAction(_ -> poistaPakka());
 
     }
 
@@ -100,7 +100,7 @@ public class MainController implements Initializable {
 
             controller.setKorttipakka(valittu);
 
-            controller.setOnPakkaValmis(pakka -> {
+            controller.setOnPakkaValmis(_ -> {
                 korttipakkaLista.refresh();
                 korttipakat.tallenna();
             });

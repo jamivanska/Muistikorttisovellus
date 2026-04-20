@@ -18,24 +18,23 @@ public class Korttipakkakokoelma {
 
     private final ObservableList<Korttipakka> pakat
             = FXCollections.observableArrayList(korttipakka -> new Observable[]{
-            korttipakka.otsikkoProperty(),
-            korttipakka.kuvausProperty(),
-            korttipakka.kortitProperty()
-        }
+                    korttipakka.otsikkoProperty(),
+                    korttipakka.kuvausProperty(),
+                    korttipakka.kortitProperty()
+            }
     );
 
-    private Path tiedostopolku = Path.of("Korttipakat.json");
+    private final Path tiedostopolku;
     private final ObjectMapper mapper = JsonMapper.builder().build();
 
     public Korttipakkakokoelma() {
         this("Korttipakat.json");
     }
-    public Korttipakkakokoelma(String polku)
-    {
+
+    public Korttipakkakokoelma(String polku) {
         tiedostopolku = Path.of(polku);
         pakat.addListener((ListChangeListener<Korttipakka>) _ -> tallenna());
     }
-
 
 
     public ObservableList<Korttipakka> getPakat() {
@@ -45,11 +44,10 @@ public class Korttipakkakokoelma {
 
     public void tallenna() {
         try {
-            //if ( {
-                mapper.writeValue(tiedostopolku.toFile(), pakat);
-            //}
-        }        catch (JacksonException je) {
-            System.err.println("Korttipakka ei voi tallentua tyhjänä!" + je.getMessage());
+            mapper.writeValue(tiedostopolku.toFile(), pakat);
+
+        } catch (JacksonException je) {
+            IO.println("Korttipakka ei voi tallentua tyhjänä!" + je.getMessage());
         }
     }
 
@@ -58,7 +56,8 @@ public class Korttipakkakokoelma {
             return;
         }
         try {
-            List<Korttipakka> kaikkiPakat = mapper.readValue(tiedostopolku, new TypeReference<>() {});
+            List<Korttipakka> kaikkiPakat = mapper.readValue(tiedostopolku, new TypeReference<>() {
+            });
             pakat.addAll(kaikkiPakat);
         } catch (JacksonException je) {
             IO.println("JSONin lukeminen epäonnistui: " + je.getMessage());

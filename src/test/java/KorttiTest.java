@@ -18,7 +18,7 @@ public class KorttiTest {
     }
     @Test
     void testTyhjaKentatHeittavatPoikkeuksen() {
-        // Varmistetaan, ettei tyhjä merkkijono TAI pelkkiä välilyöntejä sisältävä mene läpi
+        // Tyhjä merkkijono TAI pelkkiä välilyöntejä sisältävä teksti EI mene läpi
         assertAll(
                 () -> assertThrows(IllegalArgumentException.class, () -> new Kortti("", "Selite")),
                 () -> assertThrows(IllegalArgumentException.class, () -> new Kortti("Käsite", "   ")),

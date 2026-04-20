@@ -33,10 +33,10 @@ public class HarjoitusNakymaController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle resources) {
 
-        kaannaKorttiPainike.setOnAction(event -> kaannaKortti());
-        seuraavaPainike.setOnAction(event -> naytaSeuraavaKortti());
-        edellinenPainike.setOnAction(event -> naytaEdellinenKortti());
-        paataHarjoitusPainike.setOnAction(event -> sulje());
+        kaannaKorttiPainike.setOnAction(_ -> kaannaKortti());
+        seuraavaPainike.setOnAction(_ -> naytaSeuraavaKortti());
+        edellinenPainike.setOnAction(_ -> naytaEdellinenKortti());
+        paataHarjoitusPainike.setOnAction(_ -> sulje());
     }
 
 

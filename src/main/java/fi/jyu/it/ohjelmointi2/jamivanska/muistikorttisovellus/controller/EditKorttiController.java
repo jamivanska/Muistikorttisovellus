@@ -48,7 +48,7 @@ public class EditKorttiController implements Initializable {
         seliteLaatikko.setText(k.getSelite());
     }
 
-    public void lisaaKortti() {
+    private void lisaaKortti() {
         String kasite = kasiteKentta.getText();
         String selite = seliteLaatikko.getText();
 
