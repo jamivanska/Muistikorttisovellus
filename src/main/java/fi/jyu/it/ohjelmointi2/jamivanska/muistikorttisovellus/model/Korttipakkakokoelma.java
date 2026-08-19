@@ -1,7 +1,6 @@
 package fi.jyu.it.ohjelmointi2.jamivanska.muistikorttisovellus.model;
 
 import javafx.beans.Observable;
-
 import javafx.collections.FXCollections;
 import javafx.collections.ListChangeListener;
 import javafx.collections.ObservableList;
@@ -72,7 +71,7 @@ public class Korttipakkakokoelma {
     }
 
     public void lisaaPakka(Korttipakka kp) {
-        if (kp == null) {
+        if (kp == null || kp.getKortit().isEmpty()) {
             return;
         }
 

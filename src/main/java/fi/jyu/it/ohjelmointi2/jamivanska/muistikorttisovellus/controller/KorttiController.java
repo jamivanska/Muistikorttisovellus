@@ -30,8 +30,8 @@ public class KorttiController implements Initializable {
     private Kortti kortti;
 
     public void initialize(URL url, ResourceBundle resourceBundle) {
-       muokkaaKorttiaPainike.setOnAction(_ -> muokkaaKorttia());
-       poistaKorttiPainike.setOnAction(_ -> poistaKortti());
+        muokkaaKorttiaPainike.setOnAction(_ -> muokkaaKorttia());
+        poistaKorttiPainike.setOnAction(_ -> poistaKortti());
     }
 
     public void naytaKortti(Kortti kortti) {

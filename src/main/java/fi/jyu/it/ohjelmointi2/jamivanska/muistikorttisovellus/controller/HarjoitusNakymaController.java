@@ -10,7 +10,8 @@ import javafx.scene.control.Label;
 import javafx.stage.Stage;
 
 import java.net.URL;
-import java.util.*;
+import java.util.List;
+import java.util.ResourceBundle;
 
 public class HarjoitusNakymaController implements Initializable {
     @FXML

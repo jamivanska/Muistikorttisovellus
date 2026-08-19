@@ -12,7 +12,7 @@
       <Label alignment="CENTER" contentDisplay="CENTER" text="Muokkaa korttipakkaa" />
       <HBox prefHeight="100.0" prefWidth="200.0" spacing="10.0" style="-fx-alignment: center;">
          <children>
-            <Label text="Otsikko:" />
+            <Label text="otsikko:" />
             <TextField fx:id="otsikko" promptText="Otsikko" />
             <Label text="Kuvaus (valinnainen):" />
             <TextField fx:id="kuvaus" promptText="Kuvaus (valinnainen)" />

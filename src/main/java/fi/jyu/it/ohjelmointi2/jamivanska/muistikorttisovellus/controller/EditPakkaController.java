@@ -8,12 +8,13 @@ import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.TextField;
 import javafx.scene.control.Button;
+import javafx.scene.control.TextField;
+import javafx.scene.effect.DropShadow;
 import javafx.scene.layout.HBox;
+import javafx.scene.paint.Color;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
-
 
 import java.io.IOException;
 import java.net.URL;
@@ -40,10 +41,11 @@ public class EditPakkaController implements Initializable {
 
     public void initialize(URL location, ResourceBundle resources) {
 
-
         lisaaPakkaPainike.setOnAction(_ -> kasittelePakkaa());
         lisaaKorttiPakkaan.setOnAction(_ -> avaaUudenKortinLuonti());
         peruutaPainike.setOnAction(_ -> sulje());
+
+        kasiteltavaKorttipakka = new Korttipakka();
     }
 
 
@@ -55,21 +57,9 @@ public class EditPakkaController implements Initializable {
             KorttiController controller = loader.getController();
             controller.naytaKortti(k);
 
-            controller.setOnPoisto(() -> {
-                poistaKortti(k, korttiElementti);
+            controller.setOnPoisto(() -> poistaKortti(k, korttiElementti));
 
-                if (onPakkaValmis != null) {
-                    onPakkaValmis.accept(kasiteltavaKorttipakka);
-                }
-            });
-
-            controller.setOnMuokkaus(() -> {
-                controller.naytaKortti(k);
-
-                if (onPakkaValmis != null) {
-                    onPakkaValmis.accept(kasiteltavaKorttipakka);
-                }
-            });
+            controller.setOnMuokkaus(() -> controller.naytaKortti(k));
 
             korttiSailo.getChildren().add(korttiElementti);
         } catch (IOException e) {
@@ -84,13 +74,40 @@ public class EditPakkaController implements Initializable {
 
 
     public void kasittelePakkaa() {
-        String otsikko = this.otsikko.getText();
-        String kuvaus = this.kuvaus.getText();
+        DropShadow varoitus = new DropShadow();
+        varoitus.setColor(Color.RED);
+        varoitus.setRadius(25.0);
+        varoitus.setSpread(0.6);
 
-        Korttipakka uusiPakka = new Korttipakka(otsikko, kuvaus);
-        if (onPakkaValmis != null) {
-            onPakkaValmis.accept(uusiPakka);
+        String syotettyOtsikko = this.otsikko.getText();
+        String syotettuKuvaus = this.kuvaus.getText();
+
+        if (syotettyOtsikko == null || syotettyOtsikko.isBlank()) {
+            this.otsikko.setEffect(varoitus);
+            this.otsikko.setPromptText("Pakalla täytyy olla otsikko!");
+            return;
         }
+
+        this.otsikko.setEffect(null);
+
+        if (kasiteltavaKorttipakka == null ||
+                kasiteltavaKorttipakka.getKortit() == null ||
+                kasiteltavaKorttipakka.getKortit().isEmpty()) {
+
+            lisaaKorttiPakkaan.setEffect(varoitus);
+            return;
+        }
+
+        lisaaKorttiPakkaan.setEffect(null);
+
+
+        kasiteltavaKorttipakka.setOtsikko(syotettyOtsikko);
+        kasiteltavaKorttipakka.setKuvaus(syotettuKuvaus);
+
+        if (onPakkaValmis != null) {
+            onPakkaValmis.accept(kasiteltavaKorttipakka);
+        }
+
         sulje();
     }
 

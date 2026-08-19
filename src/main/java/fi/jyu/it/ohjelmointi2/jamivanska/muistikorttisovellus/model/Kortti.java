@@ -7,9 +7,13 @@ public class Kortti {
     private final StringProperty kasite = new SimpleStringProperty("");
     private final StringProperty selite = new SimpleStringProperty("");
 
+
     public Kortti(String kasite, String selite) {
-        if (kasite.isBlank() || selite.isBlank()) {
-            throw new IllegalArgumentException("Korttia ei voi tallentaa tyhjänä!");
+        if (kasite.isBlank()) {
+            throw new IllegalArgumentException("Kortilla täytyy olla nimi!");
+        }
+        if (selite.isBlank()) {
+            throw new IllegalArgumentException("Kortilla täytyy olla selite!");
         }
         setKasite(kasite);
         setSelite(selite);
