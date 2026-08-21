@@ -62,7 +62,6 @@ public class KorttiController implements Initializable {
 
             EditKorttiController controller = loader.getController();
             controller.setKortti(kortti);
-            controller.setKortti(kortti);
 
             Stage stage = new Stage();
             stage.setScene(scene);
