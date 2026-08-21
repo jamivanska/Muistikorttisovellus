@@ -35,9 +35,12 @@ public class KorttipakkaTest {
 
     @Test
     void testPoistaKortti() {
-        testiPakka.lisaaKorttiPakkaan(new Kortti("1", "A"));
+        Kortti kortti = new Kortti("1", "A");
+        testiPakka.lisaaKorttiPakkaan(kortti);
         testiPakka.lisaaKorttiPakkaan(new Kortti("2", "B"));
+        testiPakka.poistaKortti(kortti);
 
+        assertEquals(1, testiPakka.getKortit().size(), "Korttien määrä tulee olla 1.");
 
     }
 }

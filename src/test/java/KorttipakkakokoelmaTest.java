@@ -34,7 +34,9 @@ public class KorttipakkakokoelmaTest {
         Korttipakkakokoelma kokoelma = new Korttipakkakokoelma(testiPolku.toString());
 
         Korttipakka poistettava = new Korttipakka("Poistettava", "Testi");
+        poistettava.lisaaKorttiPakkaan(new Kortti("testi1", "teti2"));
         kokoelma.lisaaPakka(poistettava);
+
 
         assertEquals(1, kokoelma.getPakat().size(), "Pakan lisäys epäonnistui alkutilanteessa");
 

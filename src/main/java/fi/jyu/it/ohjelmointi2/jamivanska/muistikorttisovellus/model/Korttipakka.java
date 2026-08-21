@@ -60,10 +60,16 @@ public class Korttipakka {
 
     @SuppressWarnings("unused")
     public void setKortit(List<Kortti> lista) {
+
         kortit.clear();
+
         if (lista != null) {
             kortit.addAll(lista);
         }
+    }
+
+    public void poistaKortti(Kortti kortti) {
+        kortit.remove(kortti);
     }
 
     public ObservableList<Kortti> kortitProperty() {
